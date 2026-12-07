@@ -1,18 +1,19 @@
 #!/bin/bash
 
-# Define the target installation directory
+# Define the target installation directory and channel
 DOTNET_DIR="$HOME/.dotnet"
+DOTNET_CHANNEL="11.0"
 
 # 1. Download the official Microsoft installation script
 echo "Downloading the latest dotnet-install script..."
 curl -L https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
 chmod +x dotnet-install.sh
 
-# 2. Run the script to install/update the latest SDK
+# 2. Run the script to install/update the latest SDK for the chosen channel
 # This will add the new version to ~/.dotnet alongside existing ones.
 # .NET automatically uses the highest version found in the directory.
-echo "Installing/Updating the latest .NET SDK to $DOTNET_DIR..."
-./dotnet-install.sh --install-dir "$DOTNET_DIR" --version latest
+echo "Installing/Updating the latest .NET $DOTNET_CHANNEL SDK to $DOTNET_DIR..."
+./dotnet-install.sh --install-dir "$DOTNET_DIR" --channel "$DOTNET_CHANNEL" --version latest
 
 # 3. Clean up the installer script
 rm dotnet-install.sh
